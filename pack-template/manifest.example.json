@@ -1,0 +1,26 @@
+{
+  "packVersion": "1.0.0",
+  "changelog": "İlk Tebit:MC paketi — Fabric API, Immersive Paintings ve şehir yapı araçları eklendi.",
+  "backgroundUrl": null,
+  "serverAddress": "sunucu-ip-veya-domain:25565",
+  "minecraftVersion": "26.3",
+  "fabricLoaderVersion": "0.19.5",
+  "javaMajorVersion": 25,
+  "managedDirs": ["mods", "config/tebit", "music"],
+  "preservedPaths": [
+    "options.txt",
+    "servers.dat",
+    "screenshots",
+    "shaderpacks",
+    "xaero"
+  ],
+  "files": [
+    {
+      "path": "mods/fabric-api.jar",
+      "name": "fabric-api.jar",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "size": 0,
+      "url": "https://github.com/YOUR_GITHUB_USER/tebit-mc-pack/releases/download/pack-1.0.0/mods__fabric-api.jar"
+    }
+  ]
+}
