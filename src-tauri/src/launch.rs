@@ -113,9 +113,30 @@ pub async fn prepare_and_launch(
     }
 }
 
+fn clean_host_env(cmd: &mut Command) {
+    // When running inside a Linux AppImage, bundled Ubuntu libraries in LD_LIBRARY_PATH
+    // break host binaries like `flatpak` or native `prismlauncher`.
+    #[cfg(target_os = "linux")]
+    {
+        for var in [
+            "LD_LIBRARY_PATH",
+            "LD_PRELOAD",
+            "APPIMAGE",
+            "APPDIR",
+            "OWD",
+            "QT_PLUGIN_PATH",
+            "GIO_MODULE_DIR",
+            "GSETTINGS_SCHEMA_DIR",
+        ] {
+            cmd.env_remove(var);
+        }
+    }
+}
+
 fn spawn_command(cmd_spec: &str, extra_args: &[String]) -> Result<(), String> {
     if let Some(app_id) = cmd_spec.strip_prefix("flatpak:") {
         let mut cmd = Command::new("flatpak");
+        clean_host_env(&mut cmd);
         cmd.arg("run").arg(app_id);
         for arg in extra_args {
             cmd.arg(arg);
@@ -135,6 +156,7 @@ fn spawn_command(cmd_spec: &str, extra_args: &[String]) -> Result<(), String> {
     }
 
     let mut cmd = Command::new(cmd_spec);
+    clean_host_env(&mut cmd);
     for arg in extra_args {
         cmd.arg(arg);
     }
